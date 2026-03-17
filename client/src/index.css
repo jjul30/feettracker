@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Manrope', sans-serif;
+    --font-display: 'Sora', sans-serif;
+
+    /* Enforcing Dark Mode Professional aesthetic natively */
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Electric Cyan Primary */
+    --primary: 189 94% 43%;
+    --primary-foreground: 240 10% 4%;
+    
+    /* Neon Purple Secondary */
+    --secondary: 271 81% 56%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 5% 65%;
+    
+    --accent: 240 10% 16%;
+    --accent-foreground: 0 0% 98%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 189 94% 43%;
+
+    --radius: 0.75rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-background/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
+  }
+
+  /* Custom Leaflet overrides for dark mode */
+  .leaflet-container {
+    background: hsl(var(--background)) !important;
+    font-family: var(--font-sans) !important;
+  }
+
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background: hsl(var(--card)) !important;
+    color: hsl(var(--card-foreground)) !important;
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+    border-radius: var(--radius) !important;
+  }
+}
+
+/* Custom Marker Animations */
+.marker-pulse-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.marker-pulse {
+  width: 12px;
+  height: 12px;
+  background-color: hsl(var(--primary));
+  border-radius: 50%;
+  box-shadow: 0 0 15px hsl(var(--primary)), 0 0 30px hsl(var(--primary));
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  position: relative;
+}
+
+.marker-pulse::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+.marker-pulse.role-admin { background-color: hsl(var(--secondary)); box-shadow: 0 0 15px hsl(var(--secondary)); }
+.marker-pulse.role-truck_driver { background-color: hsl(var(--primary)); }
+.marker-pulse.role-motor_driver { background-color: #f59e0b; box-shadow: 0 0 15px #f59e0b; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); box-shadow: 0 0 0 0 hsla(var(--primary), 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 20px hsla(var(--primary), 0); }
+  100% { transform: scale(0.8); box-shadow: 0 0 0 0 hsla(var(--primary), 0); }
+}
